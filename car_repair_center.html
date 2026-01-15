@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProAuto Service | Premium Auto Repair</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- 1. MODERN COLOR SCHEME --- */
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #0d47a1;
+            --accent: #ff6b35;
+            --success: #34a853;
+            --danger: #ea4335;
+            --gray-bg: #f5f7fa;
+            --text-color: #202124;
+            --text-light: #5f6368;
+            --border-color: #e8eaed;
+            --white: #ffffff;
+        }
+
+        /* Dark Theme */
+        [data-theme="dark"] {
+            --primary: #64b5f6;
+            --primary-dark: #42a5f5;
+            --accent: #ff9800;
+            --success: #66bb6a;
+            --danger: #ef5350;
+            --gray-bg: #0f0f0f;
+            --text-color: #ffffff;
+            --text-light: #e0e0e0;
+            --border-color: #333333;
+            --white: #1a1a1a;
+        }
+
+        /* Dark Theme Text Overrides */
+        [data-theme="dark"] .service-card h3,
+        [data-theme="dark"] .service-card p,
+        [data-theme="dark"] .team-member h4,
+        [data-theme="dark"] .info-box h4,
+        [data-theme="dark"] .info-box p,
+        [data-theme="dark"] .form-group label,
+        [data-theme="dark"] .section-title,
+        [data-theme="dark"] h1,
+        [data-theme="dark"] h2,
+        [data-theme="dark"] h3,
+        [data-theme="dark"] h4,
+        [data-theme="dark"] p {
+            color: inherit;
+        }
+
+        [data-theme="dark"] .service-card h3 {
+            color: #ffffff !important;
+        }
+
+        [data-theme="dark"] .service-card p {
+            color: #e0e0e0 !important;
+        }
+
+        [data-theme="dark"] .service-card {
+            background: #1a1a1a;
+            border-color: #333333;
+        }
+
+        [data-theme="dark"] .info-box h4 {
+            color: #64b5f6 !important;
+        }
+
+        [data-theme="dark"] .info-box p {
+            color: #ffffff !important;
+        }
+
+        [data-theme="dark"] .section-title {
+            color: #ffffff !important;
+        }
+
+        [data-theme="dark"] .form-group label {
+            color: #ffffff !important;
+        }
+
+        [data-theme="dark"] .review-text {
+            color: #ffffff !important;
+        }
+
+        [data-theme="dark"] .review-author {
+            color: #ffffff !important;
+        }
+
+        [data-theme="dark"] .review-date {
+            color: #b0b0b0 !important;
+        }
+
+        [data-theme="dark"] .review-card {
+            background: #2a2a2a !important;
+            border-color: #404040;
+            color: #ffffff;
+        }
+
+        [data-theme="dark"] .review-card h4,
+        [data-theme="dark"] .review-card p,
+        [data-theme="dark"] .review-card span {
+            color: #ffffff !important;
+        }
+
+        [data-theme="dark"] .contact-form {
+            background: #1a1a1a;
+            border-color: #333333;
+        }
+
+        [data-theme="dark"] .calc-box {
+            background: #1a1a1a;
+            border-color: #333333;
+        }
+
+        [data-theme="dark"] .form-control {
+            background: #2a2a2a;
+            border-color: #404040;
+            color: #ffffff;
+        }
+
+        [data-theme="dark"] .form-control::placeholder {
+            color: #888888;
+        }
+
+        [data-theme="dark"] .form-control:focus {
+            border-color: #64b5f6;
+            box-shadow: 0 0 0 3px rgba(100, 181, 246, 0.2);
+        }
+
+        [data-theme="dark"] .modal-content {
+            background: #1a1a1a;
+            color: #ffffff;
+        }
+
+        [data-theme="dark"] .modal-content h2 {
+            color: #ffffff !important;
+        }
+
+        [data-theme="dark"] .close {
+            color: #e0e0e0;
+        }
+
+        [data-theme="dark"] .close:hover {
+            color: #ffffff;
+        }
+
+        [data-theme="dark"] header {
+            background: #0f0f0f;
+            border-bottom-color: #333333;
+        }
+
+        [data-theme="dark"] footer {
+            background: #0f0f0f;
+            border-top-color: #333333;
+            color: #e0e0e0;
+        }
+
+        [data-theme="dark"] .a11y-panel {
+            background: #1a1a1a;
+            border-top-color: #333333;
+            color: #ffffff;
+        }
+
+        [data-theme="dark"] .a11y-panel span {
+            color: #ffffff !important;
+        }
+
+        [data-theme="dark"] .a11y-btn {
+            background: #2a2a2a;
+            border-color: #404040;
+            color: #ffffff;
+        }
+
+        [data-theme="dark"] .a11y-btn:hover {
+            border-color: #64b5f6;
+            color: #64b5f6;
+        }
+
+        [data-theme="dark"] nav a {
+            color: #e0e0e0 !important;
+        }
+
+        [data-theme="dark"] nav a:hover {
+            color: #64b5f6 !important;
+        }
+
+        [data-theme="dark"] .logo {
+            background: linear-gradient(135deg, #64b5f6 0%, #ff9800 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Accessibility Overrides */
+        body.mode-contrast {
+            --primary: #000;
+            --gray-bg: #fff;
+            --text-color: #000;
+            --border-color: #000;
+            background-color: white;
+            color: black;
+        }
+        body.mode-contrast a { text-decoration: underline; }
+        body.mode-large-text { font-size: 1.2rem; }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--white);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        
+        /* Smooth Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(26, 115, 232, 0.3);
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(26, 115, 232, 0.4);
+        }
+        .btn:active { transform: translateY(-1px); }
+        .btn-full { width: 100%; }
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            box-shadow: none;
+        }
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent) 0%, #ff5722 100%);
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+        .btn-accent:hover {
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        /* --- 2. HEADER --- */
+        header {
+            background: linear-gradient(135deg, var(--white) 0%, var(--gray-bg) 100%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .nav-row {
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        .logo::before {
+            content: '';
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 8px;
+            position: relative;
+        }
+        
+        nav ul { display: flex; gap: 25px; list-style: none; }
+        nav a {
+            color: var(--text-light);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav a:hover { color: var(--primary); }
+
+        .lang-btn {
+            background: transparent;
+            border: 2px solid var(--border-color);
+            padding: 6px 12px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 6px;
+            transition: all 0.3s;
+            color: var(--text-light);
+            margin: 0 2px;
+        }
+        .lang-btn:hover { border-color: var(--primary); }
+        .lang-btn.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Theme Selector */
+        .theme-selector {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+        .theme-btn {
+            background: transparent;
+            border: 2px solid var(--border-color);
+            padding: 6px 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            border-radius: 6px;
+            transition: all 0.3s;
+            color: var(--text-light);
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .theme-btn:hover { border-color: var(--primary); }
+        .theme-btn.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* --- 3. HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, rgba(26, 115, 232, 0.85) 0%, rgba(13, 71, 161, 0.85) 100%), 
+                        url('https://images.unsplash.com/photo-1486262715619-3417ca6ef calls-450x450?w=1200&h=600&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><circle cx="200" cy="100" r="80" fill="rgba(255,255,255,0.05)"/><circle cx="1000" cy="500" r="120" fill="rgba(255,255,255,0.03)"/></svg>');
+            opacity: 0.5;
+        }
+        .hero > * { position: relative; z-index: 2; }
+        .hero h1 { margin-bottom: 20px; font-size: 3rem; animation: fadeInUp 0.8s ease; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        .hero p { margin-bottom: 30px; color: rgba(255,255,255,0.98); max-width: 700px; margin-left: auto; margin-right: auto; font-size: 1.1rem; text-shadow: 0 1px 5px rgba(0,0,0,0.2); }
+
+        /* --- 4. STATS SECTION --- */
+        .stats-section {
+            background: var(--gray-bg);
+            padding: 40px 0;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .stat-item {
+            text-align: center;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .stat-label {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* --- 5. SERVICES --- */
+        .section { padding: 80px 0; }
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.2rem;
+            color: var(--text-color);
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .service-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+        .service-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        .service-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180"><circle cx="50" cy="40" r="30" fill="rgba(255,255,255,0.1)"/><rect x="100" y="80" width="60" height="60" fill="rgba(255,255,255,0.08)"/></svg>');
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+            border-color: var(--primary);
+        }
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        .service-card h3 { margin-bottom: 12px; color: var(--text-color); font-size: 1.3rem; }
+        .service-card p { color: var(--text-light); }
+        .service-price {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-top: 15px;
+        }
+
+        /* --- 6. TEAM SECTION --- */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        .team-member {
+            text-align: center;
+            animation: fadeInUp 0.8s ease;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .member-avatar {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            position: relative;
+            border: 4px solid var(--white);
+            box-shadow: 0 6px 15px rgba(26, 115, 232, 0.3);
+        }
+        .member-avatar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 50%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="60" r="30" fill="rgba(255,255,255,0.1)"/><path d="M 50 130 Q 100 160 150 130" fill="rgba(255,255,255,0.1)"/></svg>');
+        }
+        .team-member h4 { color: var(--text-color); margin-bottom: 5px; }
+        .member-role {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* --- 7. CALCULATOR --- */
+        .calc-box {
+            background: white;
+            border: 2px solid var(--border-color);
+            padding: 35px;
+            border-radius: 12px;
+            max-width: 650px;
+            margin: 0 auto;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .calc-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .price-display {
+            margin-top: 25px;
+            padding: 25px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            text-align: center;
+            font-size: 2rem;
+            color: white;
+            font-weight: 700;
+            border-radius: 10px;
+            box-shadow: 0 6px 20px rgba(26, 115, 232, 0.3);
+        }
+
+        /* --- 8. CONTACT SECTION --- */
+        .contact-layout {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        .info-box {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: var(--gray-bg);
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+        }
+        .info-box h4 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .info-box p { font-size: 1.1rem; font-weight: 500; color: var(--text-color); }
+
+        .working-status {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .status-open {
+            background: rgba(52, 168, 83, 0.15);
+            color: var(--success);
+        }
+        .status-closed {
+            background: rgba(234, 67, 53, 0.15);
+            color: var(--danger);
+        }
+
+        .map-container {
+            width: 100%;
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 350px;
+            border: none;
+        }
+
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+            background: linear-gradient(135deg, var(--white) 0%, var(--gray-bg) 100%);
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        .form-group { margin-bottom: 18px; }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: white;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+        }
+
+        /* --- 9. REVIEWS SECTION --- */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .review-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            animation: fadeInUp 0.8s ease;
+        }
+        .review-card:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .review-stars {
+            color: #ffc107;
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+        .review-text {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        .review-author {
+            font-weight: 700;
+            color: var(--text-color);
+        }
+        .review-date {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* --- 10. FOOTER & A11Y --- */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-light);
+            border-top: 1px solid var(--border-color);
+            background: var(--gray-bg);
+        }
+        footer p {
+            margin-bottom: 15px;
+        }
+
+        .a11y-panel {
+            background: white;
+            border-top: 2px solid var(--border-color);
+            padding: 12px 0;
+            text-align: center;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+        }
+        .a11y-btn {
+            background: white;
+            border: 2px solid var(--border-color);
+            padding: 6px 15px;
+            cursor: pointer;
+            margin: 0 5px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: var(--text-color);
+        }
+        .a11y-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* --- 11. MODAL --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeInUp 0.3s ease;
+        }
+        .modal-content {
+            background-color: white;
+            margin: 2% auto;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        .close {
+            color: var(--text-light);
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: var(--text-color);
+        }
+
+        /* --- 12. AUTH STYLES --- */
+        .auth-links {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .auth-btn {
+            padding: 8px 16px;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+        .auth-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+        .auth-btn.logout {
+            background: var(--danger);
+            border-color: var(--danger);
+            color: white;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+        }
+        .auth-btn.logout:hover {
+            opacity: 0.9;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-color);
+            font-weight: 600;
+        }
+
+        .user-info > div {
+            display: flex;
+            flex-direction: column;
+            gap: 0px;
+            line-height: 1.2;
+        }
+
+        .user-info span {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .user-info small {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        .user-info small a {
+            color: var(--primary);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .user-info small a:hover {
+            text-decoration: underline;
+        }
+
+        .user-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Account Page */
+        .account-container {
+            max-width: 800px;
+            margin: 80px auto 100px;
+            padding: 40px;
+            background: var(--white);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        .account-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .account-header h1 {
+            color: var(--text-color);
+            margin-bottom: 10px;
+        }
+        .account-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .info-section {
+            padding: 20px;
+            background: var(--gray-bg);
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+        .info-section h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        .info-row {
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .info-label {
+            color: var(--text-light);
+            font-weight: 600;
+        }
+        .info-value {
+            color: var(--text-color);
+            font-weight: 500;
+        }
+        .bookings-list {
+            margin-top: 30px;
+        }
+        .bookings-list h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        .booking-item {
+            padding: 15px;
+            background: var(--gray-bg);
+            border-left: 4px solid var(--primary);
+            margin-bottom: 12px;
+            border-radius: 6px;
+        }
+        .booking-item strong {
+            color: var(--text-color);
+        }
+        .empty-message {
+            text-align: center;
+            color: var(--text-light);
+            padding: 40px;
+            font-style: italic;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-row { flex-direction: column; gap: 15px; }
+            .contact-layout { flex-direction: column; }
+            .calc-row { grid-template-columns: 1fr; }
+            .account-info { grid-template-columns: 1fr; }
+            .auth-links { flex-direction: column; width: 100%; }
+            .auth-btn { width: 100%; }
+            .hero h1 { font-size: 2rem; }
+            .service-image { height: 150px; font-size: 2.5rem; }
+            nav ul { gap: 15px; }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.5rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .team-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container nav-row">
+            <div class="logo">ProAuto Service</div>
+            <nav>
+                <ul>
+                    <li><a href="#services" data-lang="nav_serv">Services</a></li>
+                    <li><a href="#team" data-lang="nav_team">Team</a></li>
+                    <li><a href="#calculator" data-lang="nav_calc">Price</a></li>
+                    <li><a href="#reviews" data-lang="nav_reviews">Reviews</a></li>
+                    <li><a href="#contact" data-lang="nav_contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div style="display: flex; gap: 15px; align-items: center;">
+                <!-- Auth Links -->
+                <div class="auth-links" id="authLinks">
+                    <button class="auth-btn" onclick="openLoginModal()">Login</button>
+                    <button class="auth-btn" onclick="openRegisterModal()">Register</button>
+                </div>
+                <div class="user-info" id="userInfo" style="display: none;">
+                    <div class="user-avatar" id="userInitial">U</div>
+                    <div>
+                        <span id="userName">User</span>
+                        <small style="display: block; color: var(--text-light);">
+                            <a href="account.html" style="color: inherit; text-decoration: underline;">View Account</a>
+                        </small>
+                    </div>
+                    <button class="auth-btn logout" onclick="logout()">Logout</button>
+                </div>
+                <!-- Theme Selector -->
+                <div class="theme-selector">
+                    <button class="theme-btn active" onclick="setTheme('light')" title="Light Theme" data-theme="light">☀️</button>
+                    <button class="theme-btn" onclick="setTheme('dark')" title="Dark Theme" data-theme="dark">🌙</button>
+                    <button class="theme-btn" onclick="setTheme('system')" title="System Theme" data-theme="system">💻</button>
+                </div>
+                <!-- Language Selector -->
+                <button class="lang-btn active" onclick="setLang('en', this)">EN</button>
+                <button class="lang-btn" onclick="setLang('uk', this)">UA</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <h1 data-lang="hero_title">Professional Auto Repair & Diagnostics</h1>
+            <p data-lang="hero_desc">Expert mechanics, honest prices, premium service. Open 9 AM - 8 PM daily. Schedule your appointment today!</p>
+            <button class="btn" onclick="openBookingModal()" data-lang="btn_appt">Book Appointment</button>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-section">
+        <div class="stat-item">
+            <div class="stat-number">1250+</div>
+            <div class="stat-label" data-lang="stat_customers">Happy Customers</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">15+</div>
+            <div class="stat-label" data-lang="stat_years">Years Experience</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">98%</div>
+            <div class="stat-label" data-lang="stat_rating">Satisfaction Rate</div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section" style="background: var(--white);">
+        <div class="container">
+            <h2 class="section-title" data-lang="title_serv">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-image">🔍</div>
+                    <h3 data-lang="serv_1">Engine Diagnostics</h3>
+                    <p data-lang="serv_desc_1">Computer scan & full system analysis</p>
+                    <div class="service-price">₴500</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">🛢️</div>
+                    <h3 data-lang="serv_2">Oil & Filter Change</h3>
+                    <p data-lang="serv_desc_2">Premium quality fluids & expert service</p>
+                    <div class="service-price">₴350</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">🛑</div>
+                    <h3 data-lang="serv_3">Brake Repair</h3>
+                    <p data-lang="serv_desc_3">Pads, rotors & system maintenance</p>
+                    <div class="service-price">₴800</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">⚡</div>
+                    <h3 data-lang="serv_4">Electrical System</h3>
+                    <p data-lang="serv_desc_4">Battery & electrical repairs</p>
+                    <div class="service-price">₴600</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">🔧</div>
+                    <h3 data-lang="serv_5">General Repairs</h3>
+                    <p data-lang="serv_desc_5">Suspension, exhaust & more</p>
+                    <div class="service-price">₴1000+</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">🧹</div>
+                    <h3 data-lang="serv_6">Car Wash & Detail</h3>
+                    <p data-lang="serv_desc_6">Interior & exterior cleaning</p>
+                    <div class="service-price">₴400</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM -->
+    <section id="team" class="section" style="background: var(--gray-bg);">
+        <div class="container">
+            <h2 class="section-title" data-lang="title_team">Our Expert Team</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-avatar">👨‍🔧</div>
+                    <h4 data-lang="mechanic_1">Ivan Kovalenko</h4>
+                    <div class="member-role" data-lang="role_1">Lead Mechanic</div>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">👨‍🔧</div>
+                    <h4 data-lang="mechanic_2">Sergei Petrov</h4>
+                    <div class="member-role" data-lang="role_2">Diagnostics Specialist</div>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">👩‍💼</div>
+                    <h4 data-lang="mechanic_3">Natalia Shevchenko</h4>
+                    <div class="member-role" data-lang="role_3">Service Manager</div>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">👨‍🔧</div>
+                    <h4 data-lang="mechanic_4">Andrii Bondarenko</h4>
+                    <div class="member-role" data-lang="role_4">Electronics Expert</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALCULATOR -->
+    <section id="calculator" class="section" style="background: var(--white);">
+        <div class="container">
+            <h2 class="section-title" data-lang="title_calc">Smart Price Estimator</h2>
+            <div class="calc-box">
+                <div class="calc-row">
+                    <div class="form-group">
+                        <label data-lang="label_car">Car Type</label>
+                        <select class="form-control" id="carType" onchange="calculate()">
+                            <option value="1">Sedan / Hatchback</option>
+                            <option value="1.3">SUV / Crossover</option>
+                            <option value="1.6">Luxury / Sport</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-lang="label_service">Service</label>
+                        <select class="form-control" id="serviceType" onchange="calculate()">
+                            <option value="500">Engine Diagnostics</option>
+                            <option value="350">Oil Change</option>
+                            <option value="800">Brake Repair</option>
+                            <option value="600">Electrical</option>
+                            <option value="1000">General Repair</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label data-lang="label_extras">Add Extra Services</label>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                        <label style="display: flex; align-items: center; gap: 8px; font-weight: 400; cursor: pointer;">
+                            <input type="checkbox" onchange="calculate()"> <span data-lang="extra_alignment">Wheel Alignment</span> (+₴200)
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; font-weight: 400; cursor: pointer;">
+                            <input type="checkbox" onchange="calculate()"> <span data-lang="extra_air">Air Filter</span> (+₴100)
+                        </label>
+                    </div>
+                </div>
+                <div class="price-display" id="priceDisplay">₴500</div>
+                <button class="btn btn-full btn-accent" onclick="openBookingModal()" data-lang="btn_book_service">Book Service Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews" class="section" style="background: var(--gray-bg);">
+        <div class="container">
+            <h2 class="section-title" data-lang="title_reviews">Customer Reviews</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    <div class="review-text" data-lang="review_1">"Excellent service! Honest mechanics and fair prices. Highly recommend ProAuto!"</div>
+                    <div class="review-author" data-lang="reviewer_1">Dmitro M.</div>
+                    <div class="review-date">2 weeks ago</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    <div class="review-text" data-lang="review_2">"Fixed my brakes quickly and professionally. Very satisfied with the work!"</div>
+                    <div class="review-author" data-lang="reviewer_2">Olena K.</div>
+                    <div class="review-date">1 month ago</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    <div class="review-text" data-lang="review_3">"Best mechanics in Kyiv. Transparent pricing, no hidden costs. Love this place!"</div>
+                    <div class="review-author" data-lang="reviewer_3">Viktor S.</div>
+                    <div class="review-date">1 month ago</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section" style="background: var(--white);">
+        <div class="container">
+            <h2 class="section-title" data-lang="title_contact">Get in Touch</h2>
+            
+            <div class="contact-layout">
+                <!-- Contact Details -->
+                <div class="contact-info">
+                    <div class="info-box">
+                        <h4 data-lang="lbl_phone">📞 Phone</h4>
+                        <p><a href="tel:+380441234567" style="color: var(--primary);">+380 44 123 45 67</a></p>
+                    </div>
+                    <div class="info-box">
+                        <h4 data-lang="lbl_addr">📍 Address</h4>
+                        <p>Kyiv, Mechanical Street 42, Ukraine</p>
+                    </div>
+                    <div class="info-box">
+                        <h4 data-lang="lbl_hours">⏰ Working Hours</h4>
+                        <p id="hoursDisplay">Mon-Sat: 09:00 - 20:00</p>
+                        <div id="statusDisplay" class="working-status"></div>
+                    </div>
+                    <div class="info-box">
+                        <h4 data-lang="lbl_email">✉️ Email</h4>
+                        <p><a href="mailto:info@proauto.ua" style="color: var(--primary);">info@proauto.ua</a></p>
+                    </div>
+                    <!-- Google Map -->
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2540.2850637301737!2d30.478342!3d50.440449!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d4c5b5b5b5b5b5%3A0x1234567890abcdef!2sKyiv%2C%20Ukraine!5e0!3m2!1sen!2sua!4v1610000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form">
+                    <h3 style="margin-bottom:25px;" data-lang="form_title">📧 Send Message</h3>
+                    <form onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label data-lang="lbl_name">Name</label>
+                            <input type="text" class="form-control" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-lang="lbl_email_form">Email</label>
+                            <input type="email" class="form-control" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-lang="lbl_phone_num">Phone</label>
+                            <input type="tel" class="form-control" placeholder="+380..." required>
+                        </div>
+                        <div class="form-group">
+                            <label data-lang="lbl_msg">Message</label>
+                            <textarea class="form-control" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-full" data-lang="btn_send">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOKING MODAL -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeBookingModal()">&times;</span>
+            <h2 style="margin-bottom: 20px;" data-lang="modal_title">Schedule Your Appointment</h2>
+            <form onsubmit="handleBookingSubmit(event)">
+                <div class="form-group">
+                    <label data-lang="lbl_name">Full Name</label>
+                    <input type="text" class="form-control" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label data-lang="lbl_phone_num">Phone Number</label>
+                    <input type="tel" class="form-control" placeholder="+380..." required>
+                </div>
+                <div class="form-group">
+                    <label data-lang="label_service">Select Service</label>
+                    <select class="form-control" required>
+                        <option>Engine Diagnostics</option>
+                        <option>Oil Change</option>
+                        <option>Brake Repair</option>
+                        <option>Electrical</option>
+                        <option>General Repair</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-lang="lbl_date">Preferred Date</label>
+                    <input type="date" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label data-lang="lbl_time">Preferred Time</label>
+                    <input type="time" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-full btn-accent" data-lang="btn_confirm">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- LOGIN MODAL -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2 style="margin-bottom: 20px; color: var(--text-color);">Login</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" class="form-control" id="loginEmail" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" class="form-control" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-full" style="margin-bottom: 10px;">Login</button>
+                <p style="text-align: center; color: var(--text-light); margin-top: 15px;">
+                    Don't have an account? <a onclick="closeLoginModal(); openRegisterModal();" style="cursor: pointer; color: var(--primary); font-weight: bold;">Register here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- REGISTER MODAL -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRegisterModal()">&times;</span>
+            <h2 style="margin-bottom: 20px; color: var(--text-color);">Create Account</h2>
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" class="form-control" id="registerName" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" class="form-control" id="registerEmail" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" class="form-control" id="registerPhone" placeholder="+380..." required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" class="form-control" id="registerPassword" placeholder="••••••••" required>
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" class="form-control" id="registerPasswordConfirm" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-full" style="margin-bottom: 10px;">Create Account</button>
+                <p style="text-align: center; color: var(--text-light); margin-top: 15px;">
+                    Already have an account? <a onclick="closeRegisterModal(); openLoginModal();" style="cursor: pointer; color: var(--primary); font-weight: bold;">Login here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 ProAuto Service. All rights reserved.</p>
+            <p data-lang="footer_promise">Quality repairs. Honest service. Fair prices.</p>
+        </div>
+    </footer>
+
+    <!-- ACCESSIBILITY PANEL -->
+    <div class="a11y-panel">
+        <span style="font-weight:bold; margin-right:10px;" data-lang="a11y_label">Accessibility:</span>
+        <button class="a11y-btn" onclick="toggleMode('mode-large-text')" data-lang="a11y_large">Large Text</button>
+        <button class="a11y-btn" onclick="toggleMode('mode-contrast')" data-lang="a11y_contrast">High Contrast</button>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. Translation Data
+        const dictionary = {
+            en: {
+                nav_serv: "Services", nav_team: "Team", nav_calc: "Price", nav_reviews: "Reviews", nav_contact: "Contact",
+                hero_title: "Professional Auto Repair & Diagnostics",
+                hero_desc: "Expert mechanics, honest prices, premium service. Open 9 AM - 8 PM daily. Schedule your appointment today!",
+                btn_appt: "Book Appointment",
+                stat_customers: "Happy Customers",
+                stat_years: "Years Experience",
+                stat_rating: "Satisfaction Rate",
+                title_serv: "Our Services",
+                serv_1: "Engine Diagnostics", serv_desc_1: "Computer scan & full system analysis",
+                serv_2: "Oil & Filter Change", serv_desc_2: "Premium quality fluids & expert service",
+                serv_3: "Brake Repair", serv_desc_3: "Pads, rotors & system maintenance",
+                serv_4: "Electrical System", serv_desc_4: "Battery & electrical repairs",
+                serv_5: "General Repairs", serv_desc_5: "Suspension, exhaust & more",
+                serv_6: "Car Wash & Detail", serv_desc_6: "Interior & exterior cleaning",
+                title_team: "Our Expert Team",
+                mechanic_1: "Ivan Kovalenko", role_1: "Lead Mechanic",
+                mechanic_2: "Sergei Petrov", role_2: "Diagnostics Specialist",
+                mechanic_3: "Natalia Shevchenko", role_3: "Service Manager",
+                mechanic_4: "Andrii Bondarenko", role_4: "Electronics Expert",
+                title_calc: "Smart Price Estimator",
+                label_car: "Car Type", label_service: "Service", label_extras: "Add Extra Services",
+                extra_alignment: "Wheel Alignment", extra_air: "Air Filter",
+                btn_book_service: "Book Service Now",
+                title_reviews: "Customer Reviews",
+                review_1: '"Excellent service! Honest mechanics and fair prices. Highly recommend ProAuto!"',
+                reviewer_1: "Dmitro M.",
+                review_2: '"Fixed my brakes quickly and professionally. Very satisfied with the work!"',
+                reviewer_2: "Olena K.",
+                review_3: '"Best mechanics in Kyiv. Transparent pricing, no hidden costs. Love this place!"',
+                reviewer_3: "Viktor S.",
+                title_contact: "Get in Touch",
+                lbl_phone: "📞 Phone",
+                lbl_addr: "📍 Address",
+                lbl_hours: "⏰ Working Hours",
+                lbl_email: "✉️ Email",
+                form_title: "📧 Send Message",
+                lbl_name: "Full Name",
+                lbl_email_form: "Email",
+                lbl_phone_num: "Phone Number",
+                lbl_msg: "Message",
+                btn_send: "Send Message",
+                modal_title: "Schedule Your Appointment",
+                lbl_date: "Preferred Date",
+                lbl_time: "Preferred Time",
+                btn_confirm: "Confirm Booking",
+                footer_promise: "Quality repairs. Honest service. Fair prices.",
+                a11y_label: "Accessibility:",
+                a11y_large: "Large Text",
+                a11y_contrast: "High Contrast",
+                car_sedan: "Sedan / Hatchback",
+                car_suv: "SUV / Crossover",
+                car_luxury: "Luxury / Sport",
+                serv_diag: "Engine Diagnostics",
+                serv_oil: "Oil Change",
+                serv_brake: "Brake Repair",
+                serv_elec: "Electrical",
+                serv_general: "General Repair"
+            },
+            uk: {
+                nav_serv: "Послуги", nav_team: "Команда", nav_calc: "Вартість", nav_reviews: "Відгуки", nav_contact: "Контакти",
+                hero_title: "Професійний Ремонт та Діагностика Авто",
+                hero_desc: "Досвідчені механіки, честні ціни, якісний сервіс. Працюємо щодня 9-20:00. Запишіться на прийом!",
+                btn_appt: "Записатися",
+                stat_customers: "Задоволених Клієнтів",
+                stat_years: "Років Досвіду",
+                stat_rating: "Рейтинг Задоволення",
+                title_serv: "Наші Послуги",
+                serv_1: "Діагностика Двигуна", serv_desc_1: "Комп'ютерне сканування та повний аналіз",
+                serv_2: "Заміна Масла", serv_desc_2: "Якісна олія та експертний сервіс",
+                serv_3: "Ремонт Гальм", serv_desc_3: "Колодки, диски та обслуговування системи",
+                serv_4: "Електросистема", serv_desc_4: "Батарея та електричні ремонти",
+                serv_5: "Загальний Ремонт", serv_desc_5: "Підвіска, вихлопна система та інше",
+                serv_6: "Миття та Полірування", serv_desc_6: "Чищення салону та зовні",
+                title_team: "Наша Експертна Команда",
+                mechanic_1: "Іван Коваленко", role_1: "Головний Механік",
+                mechanic_2: "Сергій Петров", role_2: "Спеціаліст Діагностики",
+                mechanic_3: "Наталія Шевченко", role_3: "Менеджер Сервісу",
+                mechanic_4: "Андрій Бондаренко", role_4: "Експерт Електроніки",
+                title_calc: "Оцінювач Вартості",
+                label_car: "Тип Авто", label_service: "Послуга", label_extras: "Додаткові Послуги",
+                extra_alignment: "Регулювання Кліренсу", extra_air: "Повітряний Фільтр",
+                btn_book_service: "Замовити Сервіс",
+                title_reviews: "Відгуки Клієнтів",
+                review_1: '"Відмінний сервіс! Честні механіки та справедливі ціни. Дуже рекомендую!"',
+                reviewer_1: "Дмитро М.",
+                review_2: '"Швидко та професійно відремонтували гальма. Дуже задоволений!"',
+                reviewer_2: "Олена К.",
+                review_3: '"Найкращі механіки в Києві. Прозорі ціни, без прихованих платежів!"',
+                reviewer_3: "Віктор С.",
+                title_contact: "Зв\'яжіться з Нами",
+                lbl_phone: "📞 Телефон",
+                lbl_addr: "📍 Адреса",
+                lbl_hours: "⏰ Графік Роботи",
+                lbl_email: "✉️ Email",
+                form_title: "📧 Надіслати Повідомлення",
+                lbl_name: "Повне Ім\'я",
+                lbl_email_form: "Email",
+                lbl_phone_num: "Номер Телефону",
+                lbl_msg: "Повідомлення",
+                btn_send: "Надіслати",
+                modal_title: "Запланувати Прийом",
+                lbl_date: "Бажана Дата",
+                lbl_time: "Бажаний Час",
+                btn_confirm: "Підтвердити Бронювання",
+                footer_promise: "Якісний ремонт. Честний сервіс. Справедливі ціни.",
+                a11y_label: "Доступність:",
+                a11y_large: "Великий Шрифт",
+                a11y_contrast: "Високий Контраст"
+            }
+        };
+
+        function setLang(lang, btn) {
+            localStorage.setItem('lang', lang);
+            
+            // Update button states
+            document.querySelectorAll('.lang-btn').forEach(b => {
+                b.classList.remove('active');
+                if ((lang === 'en' && b.innerText === 'EN') || (lang === 'uk' && b.innerText === 'UA')) {
+                    b.classList.add('active');
+                }
+            });
+            
+            // Translate all elements
+            document.querySelectorAll('[data-lang]').forEach(el => {
+                const key = el.getAttribute('data-lang');
+                if(dictionary[lang][key]) el.innerText = dictionary[lang][key];
+            });
+            
+            // Update dropdown options
+            if(lang === 'uk') {
+                document.querySelectorAll('#carType option').forEach((option, i) => {
+                    if(i === 0) option.innerText = 'Седан / Хетчбек';
+                    else if(i === 1) option.innerText = 'SUV / Кросовер';
+                    else if(i === 2) option.innerText = 'Люкс / Спорт';
+                });
+                document.querySelectorAll('#serviceType option').forEach((option, i) => {
+                    if(i === 0) option.innerText = 'Діагностика Двигуна';
+                    else if(i === 1) option.innerText = 'Заміна Масла';
+                    else if(i === 2) option.innerText = 'Ремонт Гальм';
+                    else if(i === 3) option.innerText = 'Електросистема';
+                    else if(i === 4) option.innerText = 'Загальний Ремонт';
+                });
+            } else {
+                document.querySelectorAll('#carType option').forEach((option, i) => {
+                    if(i === 0) option.innerText = 'Sedan / Hatchback';
+                    else if(i === 1) option.innerText = 'SUV / Crossover';
+                    else if(i === 2) option.innerText = 'Luxury / Sport';
+                });
+                document.querySelectorAll('#serviceType option').forEach((option, i) => {
+                    if(i === 0) option.innerText = 'Engine Diagnostics';
+                    else if(i === 1) option.innerText = 'Oil Change';
+                    else if(i === 2) option.innerText = 'Brake Repair';
+                    else if(i === 3) option.innerText = 'Electrical';
+                    else if(i === 4) option.innerText = 'General Repair';
+                });
+            }
+        }
+
+        // 2. Calculator Logic with Extras
+        function calculate() {
+            const car = parseFloat(document.getElementById('carType').value);
+            const service = parseFloat(document.getElementById('serviceType').value);
+            const checkboxes = document.querySelectorAll('.form-group:has(label input[type="checkbox"]) input[type="checkbox"]');
+            let extras = 0;
+            checkboxes.forEach((cb, i) => {
+                if(cb.checked) {
+                    extras += i === 0 ? 200 : 100; // Alignment 200, Air Filter 100
+                }
+            });
+            const total = Math.ceil(car * service) + extras;
+            document.getElementById('priceDisplay').innerText = '₴' + total;
+        }
+
+        // 3. Booking Modal Functions
+        function openBookingModal() {
+            document.getElementById('bookingModal').style.display = 'block';
+        }
+        function closeBookingModal() {
+            document.getElementById('bookingModal').style.display = 'none';
+        }
+        window.onclick = function(event) {
+            const modal = document.getElementById('bookingModal');
+            if(event.target === modal) modal.style.display = 'none';
+        }
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const name = form.querySelector('input[type="text"]').value;
+            const phone = form.querySelector('input[type="tel"]').value;
+            const service = form.querySelector('select').value;
+            const date = form.querySelector('input[type="date"]').value;
+            const time = form.querySelector('input[type="time"]').value;
+
+            // Disable button during submission
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerText;
+            submitBtn.disabled = true;
+            submitBtn.innerText = '⏳ Booking...';
+
+            fetch('http://localhost:3000/api/booking', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, phone, service, date, time })
+            })
+            .then(response => response.json())
+            .then(result => {
+                if (result.success) {
+                    alert('✅ ' + (result.message || 'Appointment booked! Ref: ' + result.id) + '\n\nWe\'ll call to confirm.');
+                    closeBookingModal();
+                    form.reset();
+                } else {
+                    alert('❌ Error: ' + (result.error || 'Failed to book'));
+                }
+            })
+            .catch(error => {
+                alert('❌ Server error. Make sure server is running on http://localhost:3000');
+                console.error('Booking error:', error);
+            })
+            .finally(() => {
+                submitBtn.disabled = false;
+                submitBtn.innerText = originalText;
+            });
+        }
+
+        // 4. Form Submit Handler
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const name = form.querySelector('input[type="text"]').value;
+            const email = form.querySelector('input[type="email"]').value;
+            const phone = form.querySelector('input[type="tel"]').value;
+            const message = form.querySelector('textarea').value;
+
+            try {
+                const response = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, phone, message })
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    alert('✅ ' + (result.message || 'Message sent! Reference: ' + result.id));
+                    form.reset();
+                } else {
+                    alert('❌ Error: ' + (result.error || 'Failed to send'));
+                }
+            } catch (error) {
+                alert('❌ Server error. Make sure server is running on http://localhost:3000');
+                console.error('Form error:', error);
+            }
+        }
+
+        // 5. Working Status
+        function updateStatus() {
+            const now = new Date();
+            const hour = now.getHours();
+            const day = now.getDay();
+            const isOpen = hour >= 9 && hour < 20 && day !== 0; // Sunday closed
+            const statusEl = document.getElementById('statusDisplay');
+            if(isOpen) {
+                statusEl.textContent = '🟢 OPEN NOW';
+                statusEl.className = 'working-status status-open';
+            } else {
+                statusEl.textContent = '🔴 CLOSED';
+                statusEl.className = 'working-status status-closed';
+            }
+        }
+        updateStatus();
+        setInterval(updateStatus, 60000);
+
+        // 6. Theme Switcher
+        function setTheme(theme) {
+            // Save preference
+            localStorage.setItem('theme', theme);
+            
+            // Update HTML attribute
+            if (theme === 'system') {
+                const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', systemTheme);
+            } else {
+                document.documentElement.setAttribute('data-theme', theme);
+            }
+            
+            // Update button states
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[onclick="setTheme('${theme}')"]`).classList.add('active');
+            
+            // Listen for system theme changes
+            if (theme === 'system') {
+                window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+                    document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+                });
+            }
+        }
+
+        // 7. Accessibility Logic
+        function toggleMode(className) {
+            document.body.classList.toggle(className);
+            localStorage.setItem(className, document.body.classList.contains(className));
+        }
+
+        // 8. Auth Functions
+        function openLoginModal() {
+            document.getElementById('loginModal').style.display = 'block';
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+
+        function openRegisterModal() {
+            document.getElementById('registerModal').style.display = 'block';
+        }
+
+        function closeRegisterModal() {
+            document.getElementById('registerModal').style.display = 'none';
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            try {
+                const response = await fetch('http://localhost:3000/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+                if (response.ok) {
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    localStorage.setItem('token', data.token);
+                    updateAuthUI();
+                    closeLoginModal();
+                    alert('Logged in successfully!');
+                } else {
+                    alert('Login failed: ' + data.message);
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        async function handleRegister(event) {
+            event.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const phone = document.getElementById('registerPhone').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerPasswordConfirm').value;
+
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters!');
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:3000/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, phone, password })
+                });
+
+                const data = await response.json();
+                if (response.ok) {
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    localStorage.setItem('token', data.token);
+                    updateAuthUI();
+                    closeRegisterModal();
+                    alert('Account created successfully!');
+                } else {
+                    alert('Registration failed: ' + data.message);
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('user');
+            localStorage.removeItem('token');
+            updateAuthUI();
+            alert('Logged out successfully!');
+        }
+
+        function updateAuthUI() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            const authLinks = document.getElementById('authLinks');
+            const userInfo = document.getElementById('userInfo');
+
+            if (user) {
+                authLinks.style.display = 'none';
+                userInfo.style.display = 'flex';
+                document.getElementById('userName').textContent = user.name;
+                document.getElementById('userInitial').textContent = user.name.charAt(0).toUpperCase();
+            } else {
+                authLinks.style.display = 'flex';
+                userInfo.style.display = 'none';
+            }
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const loginModal = document.getElementById('loginModal');
+            const registerModal = document.getElementById('registerModal');
+            const bookingModal = document.getElementById('bookingModal');
+            if (event.target === loginModal) loginModal.style.display = 'none';
+            if (event.target === registerModal) registerModal.style.display = 'none';
+            if (event.target === bookingModal) bookingModal.style.display = 'none';
+        }
+
+        // 9. Load Preferences
+        window.addEventListener('load', function() {
+            // Load theme
+            const theme = localStorage.getItem('theme') || 'system';
+            setTheme(theme);
+            
+            // Load language
+            const lang = localStorage.getItem('lang') || 'en';
+            setLang(lang);
+            
+            // Load accessibility settings
+            if(localStorage.getItem('mode-large-text') === 'true') document.body.classList.add('mode-large-text');
+            if(localStorage.getItem('mode-contrast') === 'true') document.body.classList.add('mode-contrast');
+            
+            // Update auth UI
+            updateAuthUI();
+            
+            calculate();
+        });
+    </script>
+</body>
+</html>

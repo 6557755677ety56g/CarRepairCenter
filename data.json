@@ -1,0 +1,69 @@
+{
+  "contacts": [],
+  "bookings": [
+    {
+      "id": "BOOK-1768469685441",
+      "name": "user3674",
+      "phone": "+380994736286",
+      "service": "Engine Diagnostics",
+      "date": "2026-01-17",
+      "time": "12:00",
+      "status": "confirmed",
+      "timestamp": "2026-01-15T09:34:45.441Z"
+    },
+    {
+      "id": "BOOK-1768469837619",
+      "name": "user3674",
+      "phone": "+380994736286",
+      "service": "Brake Repair",
+      "date": "2026-01-16",
+      "time": "11:30",
+      "status": "cancelled",
+      "timestamp": "2026-01-15T09:37:17.619Z"
+    },
+    {
+      "id": "BOOK-1768480169410",
+      "name": "User1237",
+      "phone": "+380994753826",
+      "service": "Brake Repair",
+      "date": "2026-01-17",
+      "time": "13:00",
+      "status": "confirmed",
+      "timestamp": "2026-01-15T12:29:29.410Z"
+    }
+  ],
+  "users": [
+    {
+      "id": "USR-1768466770654",
+      "name": "Kozan Roman",
+      "email": "kozanroman2007@gmail.com",
+      "phone": "+380990263626",
+      "password": "Kozan2007",
+      "registeredAt": "2026-01-15T08:46:10.654Z"
+    },
+    {
+      "id": "USR-1768467429959",
+      "name": "User2546",
+      "email": "user2546@gmail.com",
+      "phone": "+38006745838",
+      "password": "Kozan2007",
+      "registeredAt": "2026-01-15T08:57:09.959Z"
+    },
+    {
+      "id": "USR-1768469786204",
+      "name": "user3674",
+      "email": "user@gmail.com",
+      "phone": "+380994736286",
+      "password": "pass123",
+      "registeredAt": "2026-01-15T09:36:26.204Z"
+    },
+    {
+      "id": "USR-1768479903792",
+      "name": "user3696",
+      "email": "user3696@gmail.com",
+      "phone": "+380994736286",
+      "password": "зфіі123",
+      "registeredAt": "2026-01-15T12:25:03.792Z"
+    }
+  ]
+}

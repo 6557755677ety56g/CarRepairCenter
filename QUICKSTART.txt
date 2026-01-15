@@ -1,0 +1,88 @@
+🚗 PROAUTO SERVICE - QUICK START GUIDE
+=====================================
+
+✅ SETUP COMPLETE!
+
+Your car repair service website is ready. Here's what was created:
+
+📁 FILES CREATED:
+  • server.js          - Node.js/Express server (handles forms & bookings)
+  • package.json       - Dependencies configuration
+  • data.json          - Auto-created storage for submissions
+  • README.md          - Full documentation
+
+✨ FEATURES INCLUDED:
+  ✓ Modern responsive design with animations
+  ✓ Contact form (sends to server)
+  ✓ Appointment booking system
+  ✓ Price calculator with extras
+  ✓ Team showcase
+  ✓ Customer reviews
+  ✓ Bilingual (English & Ukrainian)
+  ✓ Accessibility features
+  ✓ Live open/closed status
+
+🚀 TO START THE SERVER:
+
+1. Open PowerShell/Command Prompt
+2. Navigate to the project folder:
+   cd d:\downloads\car_repair_center
+
+3. Install dependencies (first time only):
+   npm install
+
+4. Start the server:
+   node server.js
+
+5. Open browser and go to:
+   http://localhost:3000
+
+You should see: ✨ ProAuto Service Server Started!
+
+📡 API ENDPOINTS:
+  • POST /api/contact    - Send contact message
+  • POST /api/booking    - Book appointment
+  • GET  /api/contacts   - View all contacts
+  • GET  /api/bookings   - View all bookings
+  • GET  /api/stats      - View statistics
+  • GET  /api/health     - Server status
+
+💾 DATA STORAGE:
+  All submissions are saved in data.json
+  Include: name, email/phone, message/service, timestamps
+
+🔧 CUSTOMIZATION:
+  • Port: Change line 7 in server.js (currently 3000)
+  • Title: Edit line 5 in car_repair_center.html
+  • Services: Edit service cards section
+  • Colors: Modify CSS variables at top of HTML
+
+❓ TROUBLESHOOTING:
+
+Q: "Cannot find module 'express'"
+A: Run: npm install
+
+Q: "Port 3000 already in use"
+A: Change PORT in server.js or close other apps using port 3000
+
+Q: "Module not found"
+A: Make sure you're in the correct directory when running npm install
+
+📧 CONTACT FORM EXAMPLE:
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "phone": "+380123456789",
+  "message": "I need brake repairs"
+}
+
+📅 BOOKING EXAMPLE:
+{
+  "name": "John Doe",
+  "phone": "+380123456789",
+  "service": "Brake Repair",
+  "date": "2026-01-20",
+  "time": "14:30"
+}
+
+✅ All set! Your professional car repair website is ready to use.

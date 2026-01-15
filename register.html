@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - ProAuto Service</title>
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --accent: #ff6b35;
+            --success: #34a853;
+            --danger: #ea4335;
+            --gray-bg: #f5f7fa;
+            --text-color: #202124;
+            --text-light: #5f6368;
+            --border-color: #e8eaed;
+            --white: #ffffff;
+        }
+
+        [data-theme="dark"] {
+            --primary: #64b5f6;
+            --accent: #ff9800;
+            --success: #66bb6a;
+            --danger: #ef5350;
+            --gray-bg: #0f0f0f;
+            --text-color: #ffffff;
+            --text-light: #e0e0e0;
+            --border-color: #333333;
+            --white: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--gray-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: var(--white);
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .theme-btn {
+            background: transparent;
+            border: 2px solid var(--border-color);
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .theme-btn:hover, .theme-btn.active {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 2px solid var(--border-color);
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: var(--text-light);
+        }
+
+        .lang-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary) 100%);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .main-content {
+            min-height: calc(100vh - 200px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 0;
+        }
+
+        .register-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 50px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .register-card h1 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        .register-card p {
+            color: var(--text-light);
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: var(--white);
+            color: var(--text-color);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+        }
+
+        .form-control::placeholder {
+            color: var(--text-light);
+        }
+
+        .btn-register {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary) 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(26, 115, 232, 0.3);
+        }
+
+        .btn-register:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(26, 115, 232, 0.4);
+        }
+
+        .btn-register:active {
+            transform: translateY(-1px);
+        }
+
+        .auth-link {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-light);
+        }
+
+        .auth-link a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .auth-link a:hover {
+            text-decoration: underline;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .error-message {
+            color: var(--danger);
+            background: rgba(234, 67, 53, 0.1);
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .success-message {
+            color: var(--success);
+            background: rgba(52, 168, 83, 0.1);
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        footer {
+            background: var(--gray-bg);
+            padding: 20px 0;
+            text-align: center;
+            color: var(--text-light);
+            border-top: 1px solid var(--border-color);
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .register-card {
+                padding: 30px 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .register-card h1 {
+                font-size: 1.5rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">⚙️ ProAuto Service</div>
+            <div class="header-actions">
+                <button class="theme-btn" onclick="setTheme('light')" title="Light Theme">☀️</button>
+                <button class="theme-btn" onclick="setTheme('dark')" title="Dark Theme">🌙</button>
+                <button class="theme-btn" onclick="setTheme('system')" title="System Theme">💻</button>
+                <button class="lang-btn" onclick="setLang('en')">EN</button>
+                <button class="lang-btn" onclick="setLang('uk')">UA</button>
+                <a href="car_repair_center.html" class="btn">← Back to Home</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="container main-content">
+        <div class="register-card">
+            <h1>Create Account</h1>
+            <p>Join ProAuto Service and book your first service today</p>
+
+            <div class="error-message" id="errorMessage"></div>
+            <div class="success-message" id="successMessage"></div>
+
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" class="form-control" placeholder="John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" class="form-control" placeholder="you@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" class="form-control" placeholder="+380..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+                    <small style="color: var(--text-light); display: block; margin-top: 5px;">Minimum 6 characters</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" class="form-control" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn-register">Create Account</button>
+
+                <div class="auth-link">
+                    Already have an account? <a href="car_repair_center.html" onclick="openLoginModal(); return false;">Login here</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 ProAuto Service. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Language Dictionary
+        const dictionary = {
+            en: {
+                create_account: "Create Account",
+                join_proauto: "Join ProAuto Service and book your first service today",
+                full_name: "Full Name",
+                email: "Email Address",
+                phone: "Phone Number",
+                password: "Password",
+                password_hint: "Minimum 6 characters",
+                confirm_password: "Confirm Password",
+                create_btn: "Create Account",
+                have_account: "Already have an account?",
+                login_here: "Login here",
+                register_failed: "Registration failed: undefined",
+                passwords_not_match: "Passwords do not match!",
+                password_too_short: "Password must be at least 6 characters!",
+                success_msg: "Account created successfully! Redirecting to your profile..."
+            },
+            uk: {
+                create_account: "Створити обліковий запис",
+                join_proauto: "Приєднайтеся до ProAuto Service та забронюйте свою першу послугу",
+                full_name: "Повне ім'я",
+                email: "Електронна адреса",
+                phone: "Номер телефону",
+                password: "Пароль",
+                password_hint: "Мінімум 6 символів",
+                confirm_password: "Підтвердіть пароль",
+                create_btn: "Створити обліковий запис",
+                have_account: "Уже маєте обліковий запис?",
+                login_here: "Увійдіть тут",
+                register_failed: "Реєстрація не вдалася: undefined",
+                passwords_not_match: "Паролі не збігаються!",
+                password_too_short: "Пароль має складатися щонайменше з 6 символів!",
+                success_msg: "Обліковий запис успішно створено! Переспрямування на вашу сторінку профілю..."
+            }
+        };
+
+        let currentLang = 'en';
+
+        function setLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('lang', lang);
+            
+            // Update button states
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[onclick="setLang('${lang}')"]`).classList.add('active');
+            
+            // Translate page
+            translatePage();
+        }
+
+        function t(key) {
+            return dictionary[currentLang][key] || dictionary['en'][key] || key;
+        }
+
+        function translatePage() {
+            document.querySelector('.register-card h1').textContent = t('create_account');
+            document.querySelector('.register-card > p').textContent = t('join_proauto');
+            document.querySelectorAll('.form-group label')[0].textContent = t('full_name');
+            document.querySelectorAll('.form-group label')[1].textContent = t('email');
+            document.querySelectorAll('.form-group label')[2].textContent = t('phone');
+            document.querySelectorAll('.form-group label')[3].textContent = t('password');
+            document.querySelector('small').textContent = t('password_hint');
+            document.querySelectorAll('.form-group label')[4].textContent = t('confirm_password');
+            document.querySelector('.btn-register').textContent = t('create_btn');
+            document.querySelector('.auth-link').innerHTML = t('have_account') + ' <a href="car_repair_center.html" onclick="openLoginModal(); return false;">' + t('login_here') + '</a>';
+        }
+
+        // Theme Management
+        function setTheme(theme) {
+            localStorage.setItem('theme', theme);
+            
+            if (theme === 'system') {
+                const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', systemTheme);
+            } else {
+                document.documentElement.setAttribute('data-theme', theme);
+            }
+            
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[onclick="setTheme('${theme}')"]`).classList.add('active');
+        }
+
+        // Show error message
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // Show success message
+        function showSuccess(message) {
+            const successDiv = document.getElementById('successMessage');
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+        }
+
+        // Handle Registration
+        async function handleRegister(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            // Validation
+            if (password !== confirmPassword) {
+                showError('❌ ' + t('passwords_not_match'));
+                return;
+            }
+
+            if (password.length < 6) {
+                showError('❌ ' + t('password_too_short'));
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:3000/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, phone, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    localStorage.setItem('token', data.token);
+                    
+                    showSuccess('✓ ' + t('success_msg'));
+                    
+                    setTimeout(() => {
+                        window.location.href = 'account.html';
+                    }, 2000);
+                } else {
+                    showError('❌ ' + (data.message || t('register_failed')));
+                }
+            } catch (error) {
+                showError('❌ Error: ' + error.message);
+                console.error('Registration error:', error);
+            }
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', function() {
+            const theme = localStorage.getItem('theme') || 'system';
+            setTheme(theme);
+
+            const lang = localStorage.getItem('lang') || 'en';
+            currentLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if ((lang === 'en' && btn.innerText === 'EN') || (lang === 'uk' && btn.innerText === 'UA')) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            translatePage();
+
+            // If already logged in, redirect to account page
+            if (localStorage.getItem('user')) {
+                window.location.href = 'account.html';
+            }
+        });
+    </script>
+
+</body>
+</html>
